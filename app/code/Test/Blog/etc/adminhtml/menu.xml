@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Root menu Double -->
+        <add id="Test_Blog::double"
+             title="Double"
+             module="Test_Blog"
+             sortOrder="10"
+             resource="Test_Blog::double"/>
+
+        <!-- Blog submenu -->
+        <add id="Test_Blog::post"
+             title="Blog"
+             module="Test_Blog"
+             sortOrder="10"
+             parent="Test_Blog::double"
+             action="test_blog/post/index"
+             resource="Test_Blog::post"/>
+
+        <!-- Submenú Comments -->
+         <add id="Test_Blog::comments"
+             title="Comments"
+             module="Test_Blog"
+             sortOrder="20"
+             parent="Test_Blog::double"
+             action="test_blog/comment/index"
+             resource="Test_Blog::comments"/>
+    </menu>
+</config>
