@@ -1,0 +1,35 @@
+<div class="blog-posts" data-bind="foreach: postList">
+    <div class="blog-post">
+        <article class="post-content">
+            <h2 class="post-title" data-bind="text: title"></h2>
+            <p class="post-text" data-bind="text: content"></p>
+            <!-- ko if: image -->
+            <img class="post-image" data-bind="attr: { src: image_url, alt: title }" />
+            <!-- /ko -->
+        </article>
+
+        <form class="comment-form" data-bind="submit: () => $parent.saveComment(post_id)">
+            <input type="hidden" data-bind="value: post_id">
+            <div class="field required">
+                <label class="label" for="comment">
+                    <span>Comment</span>
+                </label>
+                <div class="control">
+                    <textarea name="content" 
+                            id="comment"
+                            maxlength="250" 
+                            required
+                            placeholder="Write your comment (max. 250 characters)"
+                            data-bind="value: $parent.comment"></textarea>
+                </div>
+            </div>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <button type="submit" class="action submit primary">
+                        <span>Send Comment</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

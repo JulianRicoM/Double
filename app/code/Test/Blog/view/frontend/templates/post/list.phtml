@@ -1,0 +1,30 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Test\Blog\ViewModel\PostList $viewModel */
+
+$viewModel = $block->getViewModel();
+$posts = $viewModel->getPostsJson();
+$url = str_replace('index.php/', '', $block->getUrl());
+?>
+
+<div id="blog-post-list" data-bind="scope: 'blog-post-list'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+
+<script type="text/x-magento-init">
+    {
+        "#blog-post-list": {
+            "Magento_Ui/js/core/app": {
+               "components": {
+                    "blog-post-list": {
+                        "component": "Test_Blog/js/blog-index",
+                        "config": {
+                            "postList": <?= /* @noEscape */ $viewModel->getPostsJson() ?>,
+                            "rootUrl": "<?= $url ?>"
+                        }
+                    }
+               }
+    }
+}
+}
+</script>
