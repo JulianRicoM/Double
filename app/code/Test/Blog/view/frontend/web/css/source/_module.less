@@ -1,0 +1,109 @@
+//
+// Variables
+//
+@blog-posts__margin: 2rem 0;
+@blog-post__padding: 2rem;
+@blog-post__margin-bottom: 2rem;
+@blog-post__border-radius: 4px;
+@blog-post__background: @color-white;
+@blog-post__shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+// Form Variables
+@form-element-input__background: @color-white;
+@form-element-input__border: 1px solid @border-color__base;
+@form-element-input__border-radius: 3px;
+@form-element-input__height: 32px;
+@form-element-input__width: 100%;
+@form-element-input__padding: 0 8px;
+@form-element-input__margin: 0;
+@form-element-input-placeholder__color: @color-gray76;
+@form-element-input__color: @text__color;
+
+//
+// Common
+//
+& when (@media-common = true) {
+    .blog-posts {
+        margin: @blog-posts__margin;
+        .lib-clearfix();
+
+
+            &::after, &::before {
+                display: none;
+            }
+        
+        
+        .blog-post {
+            background: @blog-post__background;
+            padding: @blog-post__padding;
+            margin-bottom: @blog-post__margin-bottom;
+            border-radius: @blog-post__border-radius;
+            box-shadow: @blog-post__shadow;
+            
+            .post-title {
+                .lib-heading(h2);
+                margin-bottom: 1rem;
+            }
+            
+            .post-content {
+                margin-bottom: 1.5rem;
+                line-height: 1.6;
+            }
+            
+            .post-image {
+                display: block;
+                max-width: 100%;
+                height: auto;
+                margin: 1rem 0;
+                border-radius: (@blog-post__border-radius - 1);
+            }
+            
+            .comment-form {
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid @border-color__base;
+                
+                textarea {
+                    .lib-form-element-input(
+                        @_type: form-element-input,
+                        @_background: @form-element-input__background,
+                        @_border: @form-element-input__border,
+                        @_border-radius: @form-element-input__border-radius,
+                        @_height: auto,
+                        @_padding: @form-element-input__padding
+                    );
+                    min-height: 100px;
+                    margin-bottom: 1rem;
+                }
+                
+                .action.submit {
+                    .lib-button-primary();
+                }
+            }
+        }
+    }
+}
+
+//
+// Desktop
+//
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .blog-posts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        
+        .blog-post {
+            margin-bottom: 0;
+        }
+    }
+}
+
+//
+// Large desktop
+//
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__xl) {
+    .blog-posts {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
